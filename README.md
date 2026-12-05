@@ -1,7 +1,8 @@
 ## Table des Matières
 
 - [Introduction](#introduction)
-- [Objectifs et fonctionnalités](#objectifs-et-fonctionnalités)
+- [Objectifs ](#objectifs)
+-[fonctionnalités](#fonctionnalités)
 - [Concepts clés](#concepts-clés)
   - [Authentification](#authentification)
   - [Gestion d'état global](#gestion-détat-global)
