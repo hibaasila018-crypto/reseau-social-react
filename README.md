@@ -20,3 +20,10 @@
 - [Conclusion](#conclusion)
 
 ---
+##introduction
+Ce projet est une application web de réseau social simplifiée, développée avec React.
+Elle permet à un utilisateur de s'inscrire, de se connecter, de publier des posts
+(texte + image), puis d'aimer et de commenter les publications.
+
+L'objectif est de mettre en pratique deux concepts clés : l'authentification
+des utilisateurs et la gestion d'état global (Context API ou Redux).
