@@ -2,7 +2,7 @@
 
 - [Introduction](#introduction)
 - [Objectifs ](#objectifs)
--[fonctionnalités](#fonctionnalités)
+- [fonctionnalités](#fonctionnalités)
 - [Concepts clés](#concepts-clés)
   - [Authentification](#authentification)
   - [Gestion d'état global](#gestion-détat-global)
