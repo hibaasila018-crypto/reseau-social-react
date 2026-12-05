@@ -27,3 +27,15 @@ Elle permet à un utilisateur de s'inscrire, de se connecter, de publier des pos
 
 L'objectif est de mettre en pratique deux concepts clés : l'authentification
 des utilisateurs et la gestion d'état global (Context API ou Redux).
+### Objectifs ### Fonctionnalités
+- Développer une application de réseau social simplifiée avec React.
+- Mettre en place un système d'authentification (inscription / connexion).
+- Gérer l'état global de l'application avec Context API (ou Redux).
+- Consommer une API (mock API avec json-server ou Firebase).
+
+- Inscription et connexion d'un utilisateur.
+- Protection des pages accessibles uniquement après connexion.
+- Publication d'un post (texte + image).
+- Affichage de la liste des posts.
+- Aimer un post.
+- Commenter un post.
