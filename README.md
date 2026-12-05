@@ -1,37 +1,22 @@
-# Réseau Social Simplifié
+## Table des Matières
 
-## Introduction
+- [Introduction](#introduction)
+- [Objectifs et fonctionnalités](#objectifs-et-fonctionnalités)
+- [Concepts clés](#concepts-clés)
+  - [Authentification](#authentification)
+  - [Gestion d'état global](#gestion-détat-global)
+- [Technologies utilisées](#technologies-utilisées)
+- [Prérequis et installation](#prérequis-et-installation)
+- [Structure du projet](#structure-du-projet)
+- [Inscription / Connexion](#inscription--connexion)
+  - [Choix de l'API](#choix-de-lapi)
+  - [Inscription](#inscription)
+  - [Connexion](#connexion)
+  - [Protection des pages](#protection-des-pages)
+- [Publier un post (texte + image)](#publier-un-post-texte--image)
+- [Aimer un post](#aimer-un-post)
+- [Commenter un post](#commenter-un-post)
+- [Lancement du projet](#lancement-du-projet)
+- [Conclusion](#conclusion)
 
-## Objectifs et fonctionnalités
-
-## Concepts clés
-
-### Authentification
-
-### Gestion d'état global
-
-## Technologies utilisées
-
-## Prérequis et installation
-
-## Structure du projet
-
-## Inscription / Connexion
-
-### Choix de l'API
-
-### Inscription
-
-### Connexion
-
-### Protection des pages
-
-## Publier un post (texte + image)
-
-## Aimer un post
-
-## Commenter un post
-
-## Lancement du projet
-
-## Conclusion
+---
