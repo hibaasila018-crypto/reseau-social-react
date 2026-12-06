@@ -43,4 +43,4 @@ des utilisateurs et la gestion d'état global (Context API ou Redux).
 - Commenter un post.
 ## Architecture technique du projet
 
-![Architecture technique](images/archi.png)
+![Architecture technique](image/archi.png)
