@@ -44,3 +44,18 @@ des utilisateurs et la gestion d'état global (Context API ou Redux).
 ## Architecture technique du projet
 
 ![Architecture technique](image/archi.png)
+
+## Prérequis
+
+Avant de lancer le projet, il faut installer :
+
+- **Node.js** (version 16 ou plus) et **npm**
+- **Git**
+- **Visual Studio Code** (ou un autre éditeur de code)
+- Un navigateur web (Chrome, Edge, Firefox)
+
+Pour vérifier l'installation :
+
+    node -v
+    npm -v
+    git --version
