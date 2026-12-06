@@ -41,3 +41,6 @@ des utilisateurs et la gestion d'état global (Context API ou Redux).
 - Affichage de la liste des posts.
 - Aimer un post.
 - Commenter un post.
+## Architecture technique du projet
+
+![Architecture technique](images/archi.png)
