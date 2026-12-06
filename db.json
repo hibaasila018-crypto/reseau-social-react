@@ -1,0 +1,21 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nom": "Hiba",
+      "email": "hiba@email.com",
+      "password": "123456"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "auteur": "Hiba",
+      "texte": "Mon premier post",
+      "image": "",
+      "likes": [],
+      "commentaires": []
+    }
+  ]
+}

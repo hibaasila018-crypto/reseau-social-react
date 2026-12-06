@@ -59,3 +59,58 @@ Pour vérifier l'installation :
     node -v
     npm -v
     git --version
+    ## Partie Backend
+
+Le backend est une API simulée avec **json-server**. Il expose les données du fichier `db.json` sous forme de routes REST, sans écrire de code serveur.
+
+### Choix de l'API
+
+J'ai choisi **json-server** (mock API) car il est rapide à mettre en place et suffit pour gérer les utilisateurs et les posts. Il permet de simuler un vrai backend avec les opérations GET, POST, PATCH et DELETE.
+
+Lancement de l'API (depuis la racine du projet) :
+
+    npx json-server@0.17.4 --watch db.json --port 5000
+
+L'API est alors disponible sur `http://localhost:5000`.
+
+### Structure de db.json
+
+Le fichier contient deux collections : `users` et `posts`.
+
+    {
+      "users": [
+        {
+          "id": 1,
+          "nom": "Hiba",
+          "email": "hiba@email.com",
+          "password": "123456"
+        }
+      ],
+      "posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "auteur": "Hiba",
+          "texte": "Mon premier post",
+          "image": "https://exemple.com/photo.jpg",
+          "likes": [1],
+          "commentaires": [
+            { "id": 1, "userId": 1, "texte": "Super !" }
+          ]
+        }
+      ]
+    }
+
+- `likes` : tableau des identifiants des utilisateurs qui ont aimé le post.
+- `commentaires` : tableau des commentaires du post.
+
+### Routes de l'API
+
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| GET | `/users` | Liste des utilisateurs |
+| POST | `/users` | Inscription d'un utilisateur |
+| GET | `/users?email=...&password=...` | Connexion (recherche de l'utilisateur) |
+| GET | `/posts` | Liste des posts |
+| POST | `/posts` | Publier un post |
+| PATCH | `/posts/:id` | Aimer ou commenter un post |
