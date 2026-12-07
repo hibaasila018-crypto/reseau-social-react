@@ -32,8 +32,9 @@ export default function Register() {
     }
   };
 
-  return (
-    <div>
+  rreturn (
+  <div className="auth-page">
+    <div className="auth-card">
       <h1>Inscription</h1>
       <form onSubmit={handleSubmit}>
         <input placeholder="Nom" value={nom} onChange={(e) => setNom(e.target.value)} />
@@ -41,8 +42,8 @@ export default function Register() {
         <input type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
         <button type="submit">S'inscrire</button>
       </form>
-      {erreur && <p style={{ color: "red" }}>{erreur}</p>}
+      {erreur && <p className="erreur">{erreur}</p>}
       <p>Déjà inscrit ? <Link to="/login">Se connecter</Link></p>
     </div>
-  );
-}
+  </div>
+);}
