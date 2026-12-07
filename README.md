@@ -114,3 +114,43 @@ Le fichier contient deux collections : `users` et `posts`.
 | GET | `/posts` | Liste des posts |
 | POST | `/posts` | Publier un post |
 | PATCH | `/posts/:id` | Aimer ou commenter un post |
+### Mise en place du projet React
+
+Le front-end a été créé avec **Create React App** dans le dossier `front` :
+
+    npx create-react-app front
+    cd front
+    npm install react-router-dom@6 axios
+
+**Technologies utilisées :**
+
+- React (react-dom)
+- react-router-dom (navigation entre les pages)
+- axios (requêtes HTTP vers l'API)
+- json-server (API simulée)
+
+**Structure du projet :**
+
+    mini_app/
+    ├── db.json
+    ├── README.md
+    ├── image/
+    └── front/
+        └── src/
+            ├── App.js
+            ├── Home.js
+            ├── Login.js
+            └── Register.js
+
+Les routes sont définies dans `App.js` avec `react-router-dom` :
+
+| Route | Page |
+|-------|------|
+| `/` | Home |
+| `/login` | Login |
+| `/register` | Register |
+
+Lancement du front-end :
+
+    cd front
+    npm start
