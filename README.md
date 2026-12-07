@@ -154,3 +154,15 @@ Lancement du front-end :
 
     cd front
     npm start
+    #### Inscription
+
+La page `Register` permet de créer un compte avec trois champs : **nom**, **email** et **mot de passe**.
+
+Fonctionnement :
+
+1. Vérification que tous les champs sont remplis.
+2. Vérification que l'email n'est pas déjà utilisé (`GET /users?email=...`).
+3. Envoi du nouvel utilisateur à l'API (`POST /users`) avec axios.
+4. Redirection vers la page `/login` après l'inscription.
+
+En cas d'erreur (champ vide ou email déjà utilisé), un message rouge s'affiche sous le formulaire.
