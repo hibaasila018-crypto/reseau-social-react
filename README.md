@@ -226,3 +226,26 @@ La page `Login` demande l'**email** et le **mot de passe**. Le front-end interro
 #### Protection des pages
 
 Le composant `PrivateRoute` protège la page `Home` : si aucun utilisateur n'est connecté, il redirige automatiquement vers `/login`. L'utilisateur reste connecté après un rechargement grâce à `localStorage`.
+### Publier un post (texte + image)
+
+Le composant `PostForm` permet de publier un post avec un **texte** et une **image** (URL, optionnelle).
+
+Fonctionnement :
+
+1. L'utilisateur écrit son texte et colle l'URL d'une image.
+2. Au clic sur **Publier**, le post est envoyé à l'API avec axios (`POST /posts`).
+3. Le post est ajouté à l'état global (`ADD_POST`) : il apparaît en haut de la liste sans recharger la page.
+
+Structure d'un post enregistré dans `db.json` :
+
+    {
+      "id": 1,
+      "userId": 1,
+      "auteur": "Hiba",
+      "texte": "Mon premier post",
+      "image": "https://exemple.com/photo.jpg",
+      "likes": [],
+      "commentaires": []
+    }
+
+**Affichage :** la page `Home` charge les posts au démarrage (`GET /posts`) et les affiche sous forme de cartes : nom de l'auteur, image, puis

@@ -9,7 +9,7 @@ export default function Home() {
   return (
   <div className="home">
     <div className="home-header">
-      <h1>Bienvenue {user.nom}</h1>
+      <h1>Bienvenue {user?.nom}</h1>
       <button className="btn-logout" onClick={logout}>Déconnexion</button>
     </div>
 

@@ -6,7 +6,7 @@ import { AuthProvider } from "./AuthContext";
 import { PostsProvider } from "./PostsContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
+  root.render(
   <AuthProvider>
     <PostsProvider>
       <App />
