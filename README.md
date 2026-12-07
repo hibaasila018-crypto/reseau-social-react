@@ -154,7 +154,8 @@ Lancement du front-end :
 
     cd front
     npm start
-    #### Inscription
+
+#### Inscription
 
 La page `Register` permet de créer un compte avec trois champs : **nom**, **email** et **mot de passe**.
 
