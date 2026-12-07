@@ -6,7 +6,7 @@ export default function Home() {
   const { user, logout } = useAuth();
   const { posts } = usePosts();
 
-  rreturn (
+  return (
   <div className="home">
     <div className="home-header">
       <h1>Bienvenue {user.nom}</h1>

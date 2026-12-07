@@ -28,6 +28,24 @@
       "image": "",
       "likes": [],
       "commentaires": []
+    },
+    {
+      "userId": 2,
+      "auteur": "hiba",
+      "texte": "kjdc",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ6I_NrmUjCwiPGL1_SfBzFCJQaOd0m1P08lEKWLNT9g&s=10",
+      "likes": [],
+      "commentaires": [],
+      "id": 2
+    },
+    {
+      "userId": 2,
+      "auteur": "hiba",
+      "texte": "jhshbd",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ6I_NrmUjCwiPGL1_SfBzFCJQaOd0m1P08lEKWLNT9g&s=10",
+      "likes": [],
+      "commentaires": [],
+      "id": 3
     }
   ]
 }

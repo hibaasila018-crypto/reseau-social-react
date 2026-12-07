@@ -32,7 +32,7 @@ export default function Register() {
     }
   };
 
-  rreturn (
+  return (
   <div className="auth-page">
     <div className="auth-card">
       <h1>Inscription</h1>

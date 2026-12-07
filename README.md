@@ -167,3 +167,62 @@ Fonctionnement :
 4. Redirection vers la page `/login` après l'inscription.
 
 En cas d'erreur (champ vide ou email déjà utilisé), un message rouge s'affiche sous le formulaire.
+### Gestion d'état global
+
+L'état global de l'application est géré avec **Context API** et **useReducer**. Deux contextes sont utilisés, chacun enveloppe `<App />` dans `index.js` :
+
+    <AuthProvider>
+      <PostsProvider>
+        <App />
+      </PostsProvider>
+    </AuthProvider>
+
+**AuthContext** : stocke l'utilisateur connecté.
+
+| Élément | Rôle |
+|---------|------|
+| `user` | Utilisateur connecté (ou `null`) |
+| `login(user)` | Enregistre l'utilisateur dans l'état et dans `localStorage` |
+| `logout()` | Supprime l'utilisateur de l'état et de `localStorage` |
+
+**PostsContext** : stocke la liste des posts avec `useReducer`.
+
+| Action | Rôle |
+|--------|------|
+| `SET_POSTS` | Remplace la liste par les posts chargés depuis l'API |
+| `ADD_POST` | Ajoute un nouveau post au début de la liste |
+
+Les composants accèdent à l'état avec les hooks `useAuth()` et `usePosts()`, sans passer de props de composant en composant.
+### Publier un post (texte + image)
+
+Le composant `PostForm` permet de publier un post avec un **texte** et une **image** (URL, optionnelle).
+
+Fonctionnement :
+
+1. L'utilisateur écrit son texte et colle l'URL d'une image.
+2. Au clic sur **Publier**, le post est envoyé à l'API avec axios (`POST /posts`).
+3. Le post est ajouté à l'état global (`ADD_POST`) : il apparaît en haut de la liste sans recharger la page.
+
+Structure d'un post enregistré dans `db.json` :
+
+    {
+      "id": 1,
+      "userId": 1,
+      "auteur": "Hiba",
+      "texte": "Mon premier post",
+      "image": "https://exemple.com/photo.jpg",
+      "likes": [],
+      "commentaires": []
+    }
+
+**Affichage :** la page `Home` charge les posts au démarrage (`GET /posts`) et les affiche sous forme de cartes : nom de l'auteur, image, puis texte.
+#### Connexion
+
+La page `Login` demande l'**email** et le **mot de passe**. Le front-end interroge l'API (`GET /users?email=...&password=...`) :
+
+- si aucun utilisateur ne correspond, un message d'erreur rouge s'affiche ;
+- sinon, l'utilisateur est enregistré dans `AuthContext` puis redirigé vers `Home`.
+
+#### Protection des pages
+
+Le composant `PrivateRoute` protège la page `Home` : si aucun utilisateur n'est connecté, il redirige automatiquement vers `/login`. L'utilisateur reste connecté après un rechargement grâce à `localStorage`.
