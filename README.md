@@ -122,6 +122,12 @@ Le front-end a été créé avec **Create React App** dans le dossier `front` :
     npx create-react-app front
     cd front
     npm install react-router-dom@6 axios
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?logo=reactrouter&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?logo=axios&logoColor=white)
+![json-server](https://img.shields.io/badge/json--server-0.17.4-orange)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
 
 **Technologies utilisées :**
 
