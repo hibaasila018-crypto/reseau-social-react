@@ -19,6 +19,7 @@
   - [Publier un post (texte + image)](#publier-un-post-texte--image)
   - [Aimer un post](#aimer-un-post)
   - [Commenter un post](#commenter-un-post)
+- [Lancement du projet](#lancement-du-projet)
 - [Test de l'application](#test-de-lapplication)
 - [Conclusion](#conclusion)
 ---
