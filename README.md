@@ -259,3 +259,39 @@ Fonctionnement (fonction `addComment` dans `PostsContext`) :
 3. L'état global est mis à jour (`UPDATE_POST`) : le commentaire s'affiche sous le post sans recharger la page.
 
 Les composants `PostItem` (affichage d'un post, likes, commentaires) et `PostForm` (publication) se chargent de l'interface.
+## Lancement du projet
+
+Il faut ouvrir deux terminaux.
+
+**Terminal 1 : API (depuis la racine du projet)**
+
+    npx json-server@0.17.4 --watch db.json --port 5000
+
+**Terminal 2 : Front-end**
+
+    cd front
+    npm install
+    npm start
+
+L'application est disponible sur `http://localhost:3000`.
+## Test de l'application
+
+Scénario de test :
+
+1. Ouvrir `/register` et créer un compte.
+2. Se connecter sur `/login` avec ce compte.
+3. Publier un post (texte + URL d'image).
+4. Aimer le post, puis annuler le like.
+5. Ajouter un commentaire.
+6. Recharger la page : les posts, likes et commentaires sont conservés.
+7. Se déconnecter : l'accès à la page d'accueil redirige vers `/login`.
+## Conclusion
+
+Ce projet m'a permis de mettre en pratique l'authentification (inscription, connexion, routes protégées) et la gestion d'état global avec Context API et useReducer, en consommant une API simulée avec json-server.
+
+**Améliorations possibles :**
+
+- Upload d'images au lieu d'une URL ;
+- Hachage des mots de passe et vraie authentification (JWT, Firebase) ;
+- Suppression et modification des posts ;
+- Page de profil utilisateur.
