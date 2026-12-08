@@ -191,6 +191,7 @@ L'état global de l'application est géré avec **Context API** et **useReducer*
 |--------|------|
 | `SET_POSTS` | Remplace la liste par les posts chargés depuis l'API |
 | `ADD_POST` | Ajoute un nouveau post au début de la liste |
+| `UPDATE_POST` | Met à jour un post existant (après un like ou un commentaire) |
 
 Les composants accèdent à l'état avec les hooks `useAuth()` et `usePosts()`, sans passer de props de composant en composant.
 ### Publier un post (texte + image)
@@ -226,3 +227,34 @@ La page `Login` demande l'**email** et le **mot de passe**. Le front-end interro
 #### Protection des pages
 
 Le composant `PrivateRoute` protège la page `Home` : si aucun utilisateur n'est connecté, il redirige automatiquement vers `/login`. L'utilisateur reste connecté après un rechargement grâce à `localStorage`.
+### Aimer un post
+
+Chaque post affiche un bouton cœur avec le nombre de « j'aime ». Les identifiants des utilisateurs qui ont aimé un post sont stockés dans le tableau `likes` du post.
+
+Fonctionnement (fonction `toggleLike` dans `PostsContext`) :
+
+1. Si l'utilisateur connecté n'a pas encore aimé le post, son identifiant est ajouté à `likes` (🤍 devient ❤️).
+2. S'il a déjà aimé le post, son identifiant est retiré (le like est annulé).
+3. Le tableau mis à jour est envoyé à l'API (`PATCH /posts/:id`), puis l'état global est mis à jour (`UPDATE_POST`).
+
+Un utilisateur ne peut donc aimer un post qu'une seule fois.
+### Commenter un post
+
+Sous chaque post, un champ permet d'ajouter un commentaire. Les commentaires sont stockés dans le tableau `commentaires` du post.
+
+Structure d'un commentaire :
+
+    {
+      "id": 1733000000000,
+      "userId": 1,
+      "auteur": "Hiba",
+      "texte": "Super photo !"
+    }
+
+Fonctionnement (fonction `addComment` dans `PostsContext`) :
+
+1. L'utilisateur écrit son commentaire et clique sur **Publier**.
+2. Le commentaire est ajouté au tableau `commentaires` du post et envoyé à l'API (`PATCH /posts/:id`).
+3. L'état global est mis à jour (`UPDATE_POST`) : le commentaire s'affiche sous le post sans recharger la page.
+
+Les composants `PostItem` (affichage d'un post, likes, commentaires) et `PostForm` (publication) se chargent de l'interface.
