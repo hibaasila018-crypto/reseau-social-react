@@ -1,16 +1,11 @@
 :root {
-  --c1: #1e6fd9;
-  --c2: #12b5cb;
-  --c3: #2ed8a3;
-  --gradient: linear-gradient(135deg, #1e6fd9, #12b5cb, #2ed8a3);
-  --fond: #eef7fb;
-  --texte: #12304a;
-  --bordure: #cfe6f0;
-  --champ: #f4fafd;
-  --bulle: #eaf6fa;
-  --like: #dff2f8;
-  --ombre: rgba(30, 111, 217, 0.3);
-  --ombre-douce: rgba(30, 111, 217, 0.12);
+  --bleu: #2f80ed;
+  --bleu-clair: #e8f1fe;
+  --fond: #eef1f6;
+  --texte: #1f2937;
+  --gris: #6b7280;
+  --bordure: #e5e7eb;
+  --champ: #f1f3f7;
 }
 
 * {
@@ -26,20 +21,19 @@ body {
 
 /* ---------- Boutons ---------- */
 button {
-  padding: 11px 18px;
+  padding: 10px 18px;
   border: none;
-  border-radius: 10px;
-  background: var(--gradient);
+  border-radius: 12px;
+  background: var(--bleu);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: background 0.15s;
 }
 
 button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 14px var(--ombre);
+  background: #1e6fd9;
 }
 
 /* ---------- Login / Register ---------- */
@@ -49,26 +43,23 @@ button:hover {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: var(--gradient);
+  background: var(--fond);
 }
 
 .auth-card {
   background: #fff;
-  border-radius: 18px;
-  padding: 36px 30px;
+  border-radius: 24px;
+  padding: 36px 28px;
   width: 100%;
   max-width: 380px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(31, 41, 55, 0.1);
   text-align: center;
 }
 
 .auth-card h1 {
   margin: 0 0 22px;
-  font-size: 28px;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: 26px;
+  color: var(--bleu);
 }
 
 .auth-card form {
@@ -83,20 +74,19 @@ button:hover {
 .comment-form input {
   width: 100%;
   padding: 12px 14px;
-  border: 2px solid var(--bordure);
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   background: var(--champ);
   font-size: 14px;
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s, background 0.2s;
 }
 
 .auth-card input:focus,
 .post-form input:focus,
 .post-form textarea:focus,
 .comment-form input:focus {
-  border-color: var(--c1);
+  border-color: var(--bleu);
   background: #fff;
 }
 
@@ -104,168 +94,227 @@ button:hover {
   color: #d62839;
   background: #ffe5e8;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 13px;
   margin: 14px 0 0;
 }
 
 .auth-card p {
   font-size: 14px;
+  color: var(--gris);
 }
 
 .auth-card a {
-  color: var(--c1);
+  color: var(--bleu);
   text-decoration: none;
   font-weight: 700;
 }
 
-.auth-card a:hover {
-  color: var(--c3);
-}
-
-/* ---------- Home ---------- */
+/* ---------- Écran Home (style application mobile) ---------- */
 .home {
-  max-width: 580px;
+  max-width: 430px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 0 16px 40px;
+  background: #fff;
+  padding-bottom: 80px;
+  box-shadow: 0 0 40px rgba(31, 41, 55, 0.12);
 }
 
-.home-header {
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: var(--gradient);
-  color: #fff;
-  margin: 0 -16px 24px;
-  padding: 16px 20px;
-  border-radius: 0 0 18px 18px;
-  box-shadow: 0 6px 18px var(--ombre);
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--bordure);
 }
 
-.home-header h1 {
+.app-bar h1 {
   margin: 0;
-  font-size: 21px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.app-bar .avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
 }
 
 .btn-logout {
-  background: rgba(255, 255, 255, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: var(--champ);
+  color: var(--gris);
+  padding: 7px 12px;
+  font-size: 12px;
 }
 
 .btn-logout:hover {
-  background: rgba(255, 255, 255, 0.38);
-  box-shadow: none;
+  background: var(--bordure);
 }
 
 /* ---------- Formulaire de post ---------- */
 .post-form {
-  background: #fff;
-  border: 1px solid var(--bordure);
-  border-top: 5px solid var(--c1);
-  border-radius: 14px;
-  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 26px;
-  box-shadow: 0 6px 16px var(--ombre-douce);
+  gap: 10px;
+  margin: 14px 16px;
+  padding: 14px;
+  background: var(--bleu-clair);
+  border-radius: 16px;
 }
 
 .post-form textarea {
-  min-height: 80px;
+  min-height: 70px;
   resize: vertical;
+  background: #fff;
+}
+
+.post-form input {
+  background: #fff;
 }
 
 /* ---------- Posts ---------- */
 .post {
-  background: #fff;
-  border: 1px solid var(--bordure);
-  border-radius: 14px;
-  margin-bottom: 24px;
-  overflow: hidden;
-  box-shadow: 0 6px 16px var(--ombre-douce);
+  padding: 14px 16px 6px;
+  border-bottom: 1px solid var(--bordure);
 }
 
 .post-auteur {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 16px;
   font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.post-menu {
+  margin-left: auto;
+  color: var(--gris);
+  font-size: 20px;
+  letter-spacing: 1px;
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--gradient);
+  background: var(--bleu);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .post-image {
   width: 100%;
   display: block;
-  max-height: 500px;
+  max-height: 460px;
   object-fit: cover;
+  border-radius: 16px;
 }
 
 .post-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 16px 0;
-  font-size: 15px;
+  gap: 18px;
+  padding: 10px 2px 0;
+  font-size: 14px;
+  color: var(--gris);
 }
 
 .btn-like {
-  background: var(--like);
-  color: var(--texte);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 15px;
+  background: transparent;
+  color: var(--gris);
+  padding: 0;
+  font-size: 14px;
+  border-radius: 8px;
 }
 
 .btn-like:hover {
-  background: #c8ebf5;
-  box-shadow: none;
+  background: transparent;
+  transform: scale(1.08);
 }
 
 .post-texte {
-  padding: 10px 16px;
-  margin: 0;
-  font-size: 15px;
+  margin: 8px 2px 10px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
 /* ---------- Commentaires ---------- */
 .commentaires {
-  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-.commentaires p {
-  margin: 6px 0;
-  font-size: 14px;
-  background: var(--bulle);
-  padding: 7px 12px;
-  border-radius: 12px;
+.comment-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
 }
 
-.commentaires strong {
-  color: var(--c1);
+.comment-item .avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.comment-bulle {
+  background: var(--champ);
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.comment-bulle strong {
+  display: block;
+  font-size: 13px;
 }
 
 .comment-form {
   display: flex;
   gap: 8px;
-  padding: 14px 16px;
-  border-top: 1px solid var(--bordure);
-  margin-top: 10px;
+  padding: 6px 0 12px;
 }
 
 .comment-form input {
   flex: 1;
+}
+
+.comment-form button {
+  padding: 8px 14px;
+}
+
+/* ---------- Barre de navigation (en bas) ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  background: #fff;
+  border-top: 1px solid var(--bordure);
+  font-size: 22px;
+}
+
+.bottom-nav span {
+  opacity: 0.55;
+}
+
+.bottom-nav span:first-child {
+  opacity: 1;
 }

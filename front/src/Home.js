@@ -9,8 +9,9 @@ export default function Home() {
 
   return (
     <div className="home">
-      <div className="home-header">
-        <h1>Bienvenue {user?.nom}</h1>
+      <div className="app-bar">
+        <div className="avatar">{user?.nom?.charAt(0).toUpperCase()}</div>
+        <h1>Home</h1>
         <button className="btn-logout" onClick={logout}>
           Déconnexion
         </button>
@@ -21,6 +22,14 @@ export default function Home() {
       {posts.map((p) => (
         <PostItem key={p.id} post={p} />
       ))}
+
+      <div className="bottom-nav">
+        <span>🏠</span>
+        <span>🔍</span>
+        <span>➕</span>
+        <span>🤍</span>
+        <span>👤</span>
+      </div>
     </div>
   );
 }
